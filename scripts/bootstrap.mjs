@@ -1,0 +1,15 @@
+import {cert,initializeApp} from 'firebase-admin/app';
+import {getAuth} from 'firebase-admin/auth';
+import {getFirestore} from 'firebase-admin/firestore';
+const [uid]=process.argv.slice(2);
+const {FIREBASE_PROJECT_ID:projectId,FIREBASE_CLIENT_EMAIL:clientEmail,FIREBASE_PRIVATE_KEY:key}=process.env;
+if(!uid||!projectId||!clientEmail||!key) throw new Error('Usage: node --env-file=.env.local scripts/bootstrap.mjs FIREBASE_USER_UID');
+const app=initializeApp({credential:cert({projectId,clientEmail,privateKey:key.replace(/\\n/g,'\n')})});
+const auth=getAuth(app),user=await auth.getUser(uid);
+if(!user.emailVerified&&!user.phoneNumber)throw new Error('Verify this account before granting administrator access.');
+await auth.setCustomUserClaims(uid,{...user.customClaims,admin:true});
+console.log('Admin claim granted. Sign out and sign in again.');
+const db=getFirestore(app);
+const ref=db.doc('settings/storeTheme');
+if(!(await ref.get()).exists) await ref.create({activeThemeId:'default'});
+console.log('Store settings initialized. Add your live catalog in /admin.');

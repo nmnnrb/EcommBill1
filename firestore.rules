@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /products/{product} { allow read: if true; }
+  match /banners/{banner} { allow read: if true; }
+  match /categories/{category} { allow read: if true; }
+  match /settings/storeTheme { allow read: if true; }
+  match /orders/{order} { allow read: if request.auth != null && request.auth.uid == resource.data.uid; }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
