@@ -4,6 +4,8 @@ A Next.js storefront and operations dashboard for an India-focused homewares sho
 
 [Run and deployment guide](RUN_AND_DEPLOY.md) covers the commands, every environment variable, Firebase setup, and Vercel deployment.
 
+[API credential setup](API_KEYS_SETUP.txt) shows where to obtain Firebase, Shiprocket, Razorpay, and Gemini credentials.
+
 ## Run locally
 
 From this folder with Node.js 22 or later:
@@ -35,7 +37,7 @@ In the dashboard, open **Festival themes** to activate a preset immediately or s
 | --- | --- |
 | Gemini | Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL`. Generate product copy from an admin product edit and review before saving. |
 | Razorpay | Set `PAYMENT_GATEWAY_KEY_ID`, `PAYMENT_GATEWAY_KEY_SECRET`, and `PAYMENT_WEBHOOK_SECRET`. In test mode, register the public HTTPS endpoint `/api/hooks/razorpay` for `payment.captured`. Enable the payment methods you want in your account. The app matches recorded payments to the gateway order and amount. |
-| Shiprocket | Set `LOGISTICS_API_EMAIL`, `LOGISTICS_API_PASSWORD`, `LOGISTICS_PICKUP_PINCODE`, and `LOGISTICS_WEBHOOK_TOKEN`. Configure courier tracking callbacks at `/api/hooks/shiprocket` using the shared `x-api-key`. Enter a shipment ID from the Shiprocket account in the dashboard to assign an AWB and generate a label, or attach an existing AWB before relying on callbacks. [Shiprocket API reference](https://apidocs.shiprocket.in/) Without courier credentials, the app returns a store estimate. |
+| Shiprocket | Set `LOGISTICS_API_EMAIL`, `LOGISTICS_API_PASSWORD`, `LOGISTICS_PICKUP_PINCODE`, and `LOGISTICS_WEBHOOK_TOKEN`. Configure courier tracking callbacks at `/api/hooks/courier-tracking` using the shared `x-api-key`. Enter a shipment ID from the Shiprocket account in the dashboard to assign an AWB and generate a label, or attach an existing AWB before relying on callbacks. [Shiprocket API reference](https://apidocs.shiprocket.in/) Without courier credentials, the app returns a store estimate. |
 
 ## Checks and handoff
 

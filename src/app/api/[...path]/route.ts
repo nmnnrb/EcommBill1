@@ -76,7 +76,7 @@ async function route(req:Request,{params}:Params){
    }
    return json({ok:true});
   }
-  if(action==='shiprocket'){
+  if(action==='courier-tracking'||action==='shiprocket'){
    const secret=process.env.LOGISTICS_WEBHOOK_TOKEN;
    if(!secret||!tokenMatches(req.headers.get('x-api-key'),secret))throw new ShopError('Invalid courier token.',401);
    const event=JSON.parse(raw),awb=String(event.awb??'');

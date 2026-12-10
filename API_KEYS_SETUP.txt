@@ -1,0 +1,122 @@
+AANGAN MARKET — WHERE TO GET API CREDENTIALS
+
+What this project uses
+----------------------
+Firebase: live accounts, Firestore database, and product photo storage.
+Shiprocket: PIN-code serviceability, AWB, labels, and shipment tracking.
+Razorpay: online payments. You can start with cash on delivery.
+Google Gemini: the optional AI product copy assistant.
+
+Use these providers with the current code. You do not need a separate
+Delhivery, Cashfree, PhonePe, Paytm, or Google Pay API key. Shiprocket
+handles supported couriers and Razorpay handles enabled payment methods.
+
+Start here
+----------
+1. From the repository root, run: Copy-Item .env.example .env.local
+2. Open .env.local and fill in the values below. Keep credentials out of
+   GitHub. On Vercel enter the same variables in Project Settings >
+   Environment Variables. Restart locally or redeploy after changing them.
+3. For the first setup, configure Firebase, then add Shiprocket, Razorpay
+   and Gemini only as needed. With all variables blank, the sample store
+   runs locally without live accounts, deliveries, or payments.
+
+1. Firebase — required for a live store
+---------------------------------------
+1. Open https://console.firebase.google.com/ and create or select a
+   project. Under Project settings > General > Your apps, register a Web
+   app if necessary. Open its SDK configuration and map the fields:
+
+   apiKey             -> NEXT_PUBLIC_FIREBASE_API_KEY
+   authDomain         -> NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+   projectId          -> NEXT_PUBLIC_FIREBASE_PROJECT_ID
+   storageBucket      -> NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+   messagingSenderId  -> NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+   appId              -> NEXT_PUBLIC_FIREBASE_APP_ID
+
+2. In Project settings > Service accounts, select Generate New Private
+   Key. Keep the downloaded JSON outside the Git checkout. Copy:
+
+   project_id   -> FIREBASE_PROJECT_ID
+   client_email -> FIREBASE_CLIENT_EMAIL
+   private_key  -> FIREBASE_PRIVATE_KEY
+
+   Use the same project for both sets. In .env.local, put the key in
+   double quotes and keep the literal \n separators from the JSON.
+   Include the PEM header and footer. A Vercel variable can use the
+   decoded multiline PEM without the JSON quotes.
+
+3. Enable Authentication, Firestore and Storage. Turn on the sign-in
+   providers you want: Email/Password, Email link, and Phone. Add
+   localhost and your deployed hostname under Authorized domains as
+   appropriate. Deploy the rules and grant your first admin account using
+   RUN_AND_DEPLOY.md.
+
+Official docs:
+https://firebase.google.com/docs/web/setup
+https://firebase.google.com/docs/admin/setup
+
+2. Shiprocket — courier and shipment tracking
+----------------------------------------------
+1. Sign in at https://app.shiprocket.in/. Open Settings > API and choose
+   Add New API User. Create a dedicated API user and grant access to the
+   courier/shipment operations the store needs. Use the API user's
+   credentials, not your personal dashboard sign-in.
+
+   API user email              -> LOGISTICS_API_EMAIL
+   API user password           -> LOGISTICS_API_PASSWORD
+   Registered pickup PIN code  -> LOGISTICS_PICKUP_PINCODE
+
+   The app exchanges the email and password for a temporary access
+   token. You do not need to paste that temporary token into .env.local.
+
+2. For tracking updates, open Settings > API > Webhooks. Add your public
+   HTTPS URL, for example:
+   https://YOUR_DOMAIN/api/hooks/courier-tracking
+
+   Replace YOUR_DOMAIN with your deployed hostname. Create a random
+   webhook security token and enter the same value in Shiprocket and
+   LOGISTICS_WEBHOOK_TOKEN. Shiprocket sends it as x-api-key. Enable the
+   webhook. Localhost cannot receive provider callbacks directly.
+
+3. Create the shipment in Shiprocket. In the store admin's Orders tab,
+   enter its shipment ID to assign an AWB and generate a label, or attach
+   an existing AWB so tracking updates can match the store order.
+   Without Shiprocket credentials, shoppers see a store delivery estimate.
+
+Official API user, shipping, and webhook docs:
+https://apidocs.shiprocket.in/
+
+3. Razorpay — optional online payments
+--------------------------------------
+1. Sign in at https://dashboard.razorpay.com/ and switch to Test Mode.
+2. In Account & Settings, open API Keys and generate a test key pair.
+
+   Key ID     -> PAYMENT_GATEWAY_KEY_ID
+   Key Secret -> PAYMENT_GATEWAY_KEY_SECRET
+
+3. Under Account & Settings > Webhooks, add:
+   https://YOUR_DOMAIN/api/hooks/razorpay
+
+   Select payment.captured. Choose a separate random webhook secret and
+   put the same value in Razorpay and PAYMENT_WEBHOOK_SECRET. This secret
+   differs from the API Key Secret. Verify a test payment is captured and
+   appears as Paid in the dashboard before going live.
+4. Use Live Mode keys and a Live Mode webhook only after finishing
+   sandbox checks and your account's required activation.
+
+Official docs:
+https://razorpay.com/docs/payments/dashboard/account-settings/api-keys/
+https://razorpay.com/docs/webhooks/setup-edit-payments/
+
+4. Google Gemini — optional AI descriptions
+--------------------------------------------
+1. Sign in at https://aistudio.google.com/api-keys.
+2. Choose Create API key, select or create a Google Cloud project,
+   then copy the key into GEMINI_API_KEY.
+3. The starter GEMINI_MODEL value is gemini-2.5-flash. Keep it if your
+   account can use it, or replace it with the ID of a supported model.
+   Sign in as an admin, open a product, and use Generate with AI.
+
+Official docs:
+https://ai.google.dev/gemini-api/docs/api-key
