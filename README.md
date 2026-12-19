@@ -1,5 +1,7 @@
 # Aangan Market
 
+[Open the hosting guide](PUBLISHING.md)
+
 A Next.js storefront and operations dashboard for an India-focused homewares shop. The sample catalog, public discovery tools, festival preview, and local sample checkout run without provider credentials.
 
 [Run and deployment guide](RUN_AND_DEPLOY.md) covers the commands, every environment variable, Firebase setup, and Vercel deployment.
